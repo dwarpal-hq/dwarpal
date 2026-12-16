@@ -1,0 +1,16 @@
+# Access policy. Rules are checked top to bottom; the first rule whose
+# `match` labels, `roles` and `requester_roles` all fit the request wins.
+rules:
+  - name: prod-one-approver
+    match: {env: prod}
+    requester_roles: [engineer]
+    roles: [deploy, readonly]
+    max_duration: 4h
+    approvals: 1          # self-approval is always blocked
+    require_reason: true
+  - name: staging-auto
+    match: {env: staging}
+    requester_roles: [engineer]
+    roles: [deploy]
+    max_duration: 8h
+    approvals: 0          # auto-approve

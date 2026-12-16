@@ -1,0 +1,41 @@
+version: "2"
+linters:
+  enable:
+    - gochecknoglobals   # SOLID / DI rule: no package-level mutable state
+    - gosec
+    - errorlint
+    - revive
+    - misspell
+    - bodyclose
+    - noctx
+  settings:
+    errcheck:
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+        - (io.Closer).Close
+        - (*os.File).Close
+    gosec:
+      excludes:
+        - G304 # file paths come from operator flags, not from API callers
+    revive:
+      rules:
+        - name: exported
+  exclusions:
+    rules:
+      # version.Version must be a var so release builds can set it with -ldflags.
+      - path: internal/version/
+        linters: [gochecknoglobals]
+      # Sentinel errors are immutable by convention.
+      - source: "errors.New"
+        linters: [gochecknoglobals]
+      - path: _test\.go
+        linters: [gochecknoglobals, gosec, noctx, errcheck]
+      # ids.enc is a stateless, immutable encoder.
+      - path: internal/ids/
+        linters: [gochecknoglobals]
+formatters:
+  enable:
+    - gofmt
+    - goimports

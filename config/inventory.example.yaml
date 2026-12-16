@@ -1,0 +1,16 @@
+# Resources users can request. In milestone 1 the CLI connects straight to
+# `address`; later the gateway and agent tunnel replace direct connections.
+resources:
+  - id: prod-api-1
+    kind: ssh
+    address: 10.0.1.10:22
+    labels: {env: prod, team: payments}
+    logins:               # Dwarpal role -> Unix user on the server
+      deploy: ubuntu
+      readonly: auditor
+  - id: staging-api-1
+    kind: ssh
+    address: 10.0.2.10:22
+    labels: {env: staging}
+    logins:
+      deploy: ubuntu

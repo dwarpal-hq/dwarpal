@@ -1,0 +1,5 @@
+# Security-critical code always needs an owner's review.
+/internal/ca/      @dwarpal-hq
+/internal/auth/    @dwarpal-hq
+/internal/audit/   @dwarpal-hq
+/internal/certs/   @dwarpal-hq
