@@ -1,9 +1,39 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dwarpal-wordmark-white.png">
+    <img src="docs/assets/dwarpal-wordmark.png" alt="Dwarpal" width="380">
+  </picture>
+</p>
+
 # Dwarpal
 
 Just-in-time, time-boxed access to production for small and mid-size teams.
 Nobody keeps a standing SSH key: an engineer asks for 2 hours on
 `prod-api-1`, a teammate approves, Dwarpal issues a certificate that dies when
 the window ends, and every step lands in a tamper-evident audit log.
+
+## What Dwarpal does
+
+Dwarpal is privileged access management (PAM) for small and mid-size
+companies. It replaces shared, permanent admin access with short, approved,
+recorded access:
+
+- **Just-in-time access.** Engineers ask for access to a server for a set
+  time (for example 2 hours) and give a reason.
+- **Approvals.** Policy decides what is auto-approved (staging) and what
+  needs one or two teammates to approve (production). Nobody approves their
+  own request.
+- **No standing keys.** Dwarpal's certificate authority issues short-lived
+  SSH certificates tied to the grant. When the grant ends, access ends.
+- **Audit trail.** Every request, approval, certificate and revoke is logged
+  in a tamper-evident, hash-chained audit log for auditors.
+- **Coming next:** SSO login, session recording and replay, Slack approvals,
+  Kubernetes and Postgres access, and CSV/PDF audit reports.
+
+Who it's for: an IT or DevOps head at a 20 to 500 person company who needs
+to prove to auditors who accessed production, without buying enterprise PAM.
+
+Competitors and their prices: [docs/competitors.md](docs/competitors.md).
 
 > **Status: milestone 1 (pre-alpha).** The control plane, SSH certificate
 > authority, request/approve/revoke flow, hash-chained audit log and the
@@ -81,6 +111,11 @@ make vuln     # govulncheck
 ```
 
 Requires Go 1.26 or newer.
+
+## Owner
+
+Dwarpal is built by [CloudCortex](https://cloudcortex.in) and maintained by
+**Satyam** ([@satyam88](https://github.com/satyam88)).
 
 ## Licence
 
