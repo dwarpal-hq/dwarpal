@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dwarpal-wordmark-white.png">
+    <img src="docs/assets/dwarpal-wordmark.png" alt="Dwarpal" width="380">
+  </picture>
+</p>
+
 # Dwarpal
 
 Just-in-time, time-boxed access to production for small and mid-size teams.
@@ -104,6 +111,10 @@ make vuln     # govulncheck
 ```
 
 Requires Go 1.26 or newer.
+
+## Owner
+
+Dwarpal is created and maintained by **Satyam** ([@satyam88](https://github.com/satyam88)).
 
 ## Licence
 

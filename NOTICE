@@ -1,5 +1,9 @@
 Dwarpal
-Copyright 2026 The Dwarpal Authors
+Copyright 2026 Satyam (@satyam88) and the Dwarpal authors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE),
 except for files under ee/, which are under a separate commercial licence.
+
+The Dwarpal name and logo (docs/assets/) are not licensed under
+Apache-2.0 and may not be used to endorse or promote derived products
+without permission.
