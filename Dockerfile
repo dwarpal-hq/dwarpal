@@ -1,5 +1,5 @@
 # Builds dwarpal-server. Other binaries follow the same pattern.
-FROM golang:1.26 AS build
+FROM golang:1.26.12 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
