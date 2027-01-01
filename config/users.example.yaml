@@ -1,0 +1,16 @@
+# Static API tokens for milestone 1 trials only. SSO (Google, Entra ID)
+# replaces this file in a later milestone. Generate tokens with:
+#   openssl rand -hex 24
+users:
+  - id: alice
+    email: alice@example.com
+    roles: [engineer]
+    token: REPLACE_WITH_RANDOM_TOKEN_alice_000000
+  - id: carol
+    email: carol@example.com
+    roles: [approver]
+    token: REPLACE_WITH_RANDOM_TOKEN_carol_000000
+  - id: admin
+    email: admin@example.com
+    roles: [admin]
+    token: REPLACE_WITH_RANDOM_TOKEN_admin_000000

@@ -1,0 +1,16 @@
+# Single-VM trial of the milestone 1 control plane.
+#   cp config/policy.example.yaml config/policy.yaml   (and inventory, users)
+#   docker compose -f deploy/compose/docker-compose.yml up --build
+# Put a TLS-terminating proxy in front, or pass -tls-cert/-tls-key, before
+# exposing it beyond localhost: tokens travel in the Authorization header.
+services:
+  dwarpal-server:
+    build:
+      context: ../..
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ../../config:/config:ro
+      - dwarpal-data:/data
+volumes:
+  dwarpal-data:
