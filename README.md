@@ -114,7 +114,8 @@ Requires Go 1.26 or newer.
 
 ## Owner
 
-Dwarpal is created and maintained by **Satyam** ([@satyam88](https://github.com/satyam88)).
+Dwarpal is built by [CloudCortex](https://cloudcortex.in) and maintained by
+**Satyam** ([@satyam88](https://github.com/satyam88)).
 
 ## Licence
 
